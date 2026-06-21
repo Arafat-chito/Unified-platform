@@ -1,0 +1,15 @@
+{
+  "name": "unified-engine-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Core orchestration layer for a unified multi-agent AI workspace.",
+  "scripts": {
+    "example": "node examples/basic-roundtable.js",
+    "playground": "node src/server/playground.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}

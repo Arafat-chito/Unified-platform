@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Unified Engine Playground</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Workspace controls">
+        <div class="brand">
+          <div>
+            <p class="eyebrow">Unified Engine</p>
+            <h1>Agent Playground</h1>
+          </div>
+          <button class="icon-button" id="refreshButton" type="button" title="Refresh">↻</button>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Sessions</h2>
+            <button id="newConversationButton" type="button">New</button>
+          </div>
+          <div class="list" id="conversationList"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Agents</h2>
+          </div>
+          <div class="agent-list" id="agentList"></div>
+        </section>
+
+        <section class="panel add-agent-panel">
+          <button class="panel-toggle" id="toggleAgentForm" type="button" aria-expanded="false">
+            Add Agent
+          </button>
+          <form id="agentForm" class="agent-form" hidden>
+            <label>
+              Name
+              <input name="name" placeholder="Researcher" required>
+            </label>
+            <label>
+              Provider
+              <select name="provider" id="providerSelect" required></select>
+            </label>
+            <label>
+              Model
+              <input name="model" placeholder="echo">
+            </label>
+            <label>
+              Mission
+              <textarea name="mission" rows="3" placeholder="What this agent is responsible for"></textarea>
+            </label>
+            <label class="checkbox">
+              <input name="canMessageAgents" type="checkbox">
+              Can mention other agents
+            </label>
+            <button type="submit">Create Agent</button>
+          </form>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Current Session</p>
+            <h2 id="conversationTitle">Loading...</h2>
+          </div>
+          <div class="provider-strip" id="providerStrip"></div>
+        </header>
+
+        <section class="control-row" aria-label="Message routing controls">
+          <label>
+            Mode
+            <select id="modeSelect">
+              <option value="auto">Auto route</option>
+              <option value="roundtable">Roundtable</option>
+              <option value="all">All agents</option>
+            </select>
+          </label>
+          <label>
+            Direct to
+            <select id="targetSelect">
+              <option value="">No direct target</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="messages" id="messages" aria-live="polite"></section>
+
+        <form class="composer" id="messageForm">
+          <textarea id="messageInput" rows="3" placeholder="Message the workspace, or mention an agent like @Architect" required></textarea>
+          <div class="composer-actions">
+            <p id="statusText" role="status"></p>
+            <button id="sendButton" type="submit">Send</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

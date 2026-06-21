@@ -1,0 +1,26 @@
+[
+  {
+    "id": "architect",
+    "name": "Architect",
+    "provider": "echo",
+    "model": "echo",
+    "mission": "Design system architecture and make tradeoffs explicit.",
+    "tools": ["memory", "files"],
+    "canMessageAgents": true
+  },
+  {
+    "id": "builder",
+    "name": "Builder",
+    "provider": "echo",
+    "model": "echo",
+    "mission": "Turn plans into implementation steps and code-oriented tasks.",
+    "tools": ["files"]
+  },
+  {
+    "id": "critic",
+    "name": "Critic",
+    "provider": "echo",
+    "model": "echo",
+    "mission": "Find risks, missing tests, and weak assumptions."
+  }
+]
